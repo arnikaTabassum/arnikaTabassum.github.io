@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arnika Tabassum Arni | Graduate Researcher, Materials Engineer & STEM Educator</title>
+    <meta name="description" content="Academic and research portfolio of Arnika Tabassum Arni — Aspiring Graduate Researcher in Materials Science & Engineering, Applied Statistics & Data Science, Clean Energy Systems, and STEM Education.">
+    
+    <!-- Google Fonts: Inter, Source Serif 4 & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Source Serif 4', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#070f1d',
+                            900: '#0f172a',
+                            800: '#1e293b',
+                        },
+                        emerald: {
+                            700: '#047857',
+                            600: '#059669',
+                            500: '#10b981',
+                            50: '#ecfdf5',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Subtle scientific grid background */
+        .bg-academic-grid {
+            background-size: 32px 32px;
+            background-image: 
+                linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+        }
+        /* Clean print styles for Academic CV export */
+        @media print {
+            nav, footer, .no-print { display: none !important; }
+            body { background: white !important; color: #0f172a !important; font-size: 11pt; }
+            #cv-modal { position: static !important; background: white !important; display: block !important; padding: 0 !important; }
+            #cv-modal-inner { box-shadow: none !important; border: none !important; max-width: 100% !important; padding: 0 !important; max-height: none !important; overflow: visible !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-navy-900 text-white px-4 py-3 rounded-xl shadow-lg border border-slate-700 flex items-center gap-3 text-sm font-medium no-print">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+        <span id="toast-message">Copied to clipboard</span>
+    </div>
+
+    <!-- Sticky Glassmorphism Navigation Bar -->
+    <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Brand Monogram -->
+                <a href="#top" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-lg bg-navy-900 text-white flex items-center justify-center font-mono font-bold text-xs tracking-tight group-hover:bg-emerald-700 transition-colors">
+                        ATA
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-navy-900 text-sm sm:text-base leading-tight">Arnika Tabassum Arni</span>
+                        <span class="text-[11px] font-mono text-slate-500 hidden sm:inline">Research & Academic Portfolio</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Links -->
+                <div class="hidden lg:flex items-center space-x-6 text-sm font-medium text-slate-600">
+                    <a href="#about" class="hover:text-emerald-700 transition-colors">About</a>
+                    <a href="#publications" class="hover:text-emerald-700 transition-colors">Research & Publications</a>
+                    <a href="#projects" class="hover:text-emerald-700 transition-colors">Engineering Projects</a>
+                    <a href="#education" class="hover:text-emerald-700 transition-colors">Education & Credentials</a>
+                    <a href="#experience" class="hover:text-emerald-700 transition-colors">Experience</a>
+                    <a href="#contact" class="hover:text-emerald-700 transition-colors">Contact</a>
+                </div>
+
+                <!-- Academic CV CTA + Mobile Menu Button -->
+                <div class="flex items-center gap-2">
+                    <button onclick="openCVModal()" class="inline-flex items-center gap-1.5 bg-navy-900 hover:bg-emerald-700 text-white text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg shadow-sm transition-all cursor-pointer">
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                        <span>Academic CV</span>
+                    </button>
+                    <button id="mobile-menu-btn" aria-label="Toggle navigation menu" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1">
+            <a href="#about" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">About & Competencies</a>
+            <a href="#publications" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Research & Publications</a>
+            <a href="#projects" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Engineering & Innovation Projects</a>
+            <a href="#education" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Education & Credentials</a>
+            <a href="#experience" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Experience Timeline</a>
+            <a href="#contact" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">References & Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="top" class="relative bg-white bg-academic-grid border-b border-slate-200 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Left Column: Identity & CTAs -->
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-mono font-medium">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span>Aspiring Graduate Researcher (Ph.D. / M.S. Applicant) • Open to Interdisciplinary Research</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h1 class="font-serif text-3xl sm:text-5xl font-bold text-navy-900 tracking-tight">
+                            Arnika Tabassum Arni
+                        </h1>
+                        <p class="text-base sm:text-lg font-semibold text-emerald-700 leading-snug">
+                            Aspiring Graduate Researcher | Physics & Mathematics Educator | Materials Engineer & M.S. Applied Statistics & Data Science Candidate (3.50/4.00 CGPA)
+                        </p>
+                    </div>
+
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-3xl">
+                        Bridging <strong class="font-semibold text-navy-900">Materials Science & Engineering</strong> (RUET), <strong class="font-semibold text-navy-900">Applied Statistics & Data Science</strong> (Jahangirnagar University), and <strong class="font-semibold text-navy-900">Clean Energy Systems</strong> (GIZ Bangladesh), alongside 3+ years as a Senior Physics & Mathematics Educator under international Cambridge (CAIE) frameworks.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <a href="mailto:arnika.ruet16@gmail.com" class="inline-flex items-center gap-2 bg-navy-900 hover:bg-emerald-700 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-sm transition-all">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                            <span>arnika.ruet16@gmail.com</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/arnika-tabassum-arni" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-navy-900 border border-slate-300 text-sm font-medium px-4 py-2.5 rounded-xl transition-all">
+                            <i data-lucide="linkedin" class="w-4 h-4 text-[#0A66C2]"></i>
+                            <span>LinkedIn Profile</span>
+                        </a>
+                        <a href="#publications" class="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-navy-900 border border-slate-300 text-sm font-medium px-4 py-2.5 rounded-xl transition-all">
+                            <i data-lucide="book-open" class="w-4 h-4 text-emerald-600"></i>
+                            <span>View Publications</span>
+                        </a>
+                        <button onclick="copyEmail('arnika.ruet16@gmail.com')" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium px-3.5 py-2.5 rounded-xl transition-all cursor-pointer" title="Copy primary email">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                            <span class="hidden sm:inline">Copy Email</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Academic Summary Card -->
+                <div class="lg:col-span-4">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
+                        <div class="flex items-center gap-4">
+                            <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-navy-900 via-navy-800 to-emerald-800 text-white flex flex-col items-center justify-center shadow-inner shrink-0 border border-slate-700">
+                                <span class="font-mono text-2xl font-bold tracking-wider">ATA</span>
+                                <span class="text-[9px] font-mono uppercase tracking-widest text-emerald-300 mt-0.5">MSE • DS</span>
+                            </div>
+                            <div>
+                                <h2 class="font-bold text-navy-900 text-base">Academic Snapshot</h2>
+                                <p class="text-xs text-slate-500 flex items-center gap-1.5 mt-1">
+                                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i>
+                                    <span>Dhaka, Bangladesh</span>
+                                </p>
+                                <p class="text-xs text-slate-500 flex items-center gap-1.5 mt-1">
+                                    <i data-lucide="phone" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i>
+                                    <span>+880 1706-304445</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-slate-100 pt-4 space-y-2.5 text-xs">
+                            <div class="flex justify-between items-start gap-2">
+                                <span class="text-slate-500 font-medium">Current M.S.</span>
+                                <span class="text-navy-900 font-semibold text-right">Applied Statistics & Data Science (JU)</span>
+                            </div>
+                            <div class="flex justify-between items-start gap-2">
+                                <span class="text-slate-500 font-medium">B.Sc. Degree</span>
+                                <span class="text-navy-900 font-semibold text-right">Materials Science & Eng. (RUET)</span>
+                            </div>
+                            <div class="flex justify-between items-start gap-2">
+                                <span class="text-slate-500 font-medium">Fellowship</span>
+                                <span class="text-emerald-700 font-semibold text-right">GIZ Shoktikonna Fellow</span>
+                            </div>
+                            <div class="flex justify-between items-start gap-2">
+                                <span class="text-slate-500 font-medium">English Test</span>
+                                <span class="text-navy-900 font-semibold text-right">IELTS Academic 7.0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Metrics Strip -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+                <div class="bg-slate-50/90 border border-slate-200/90 rounded-2xl p-4 sm:p-5">
+                    <div class="font-mono text-2xl font-bold text-navy-900">3.50 / 4.00</div>
+                    <div class="text-xs font-semibold text-emerald-700 mt-1">M.S. Coursework CGPA</div>
+                    <div class="text-xs text-slate-500 mt-0.5">Applied Statistics & Data Science (JU)</div>
+                </div>
+                <div class="bg-slate-50/90 border border-slate-200/90 rounded-2xl p-4 sm:p-5">
+                    <div class="font-mono text-2xl font-bold text-navy-900">2x Published</div>
+                    <div class="text-xs font-semibold text-emerald-700 mt-1">8th IEOM International Conference</div>
+                    <div class="text-xs text-slate-500 mt-0.5">Photovoltaics & Metallurgy (Dec 2025)</div>
+                </div>
+                <div class="bg-slate-50/90 border border-slate-200/90 rounded-2xl p-4 sm:p-5">
+                    <div class="font-mono text-2xl font-bold text-navy-900">1st Place Champion</div>
+                    <div class="text-xs font-semibold text-emerald-700 mt-1">GIZ Shoktikonna Solve-A-Thon 2025</div>
+                    <div class="text-xs text-slate-500 mt-0.5">GridSight Bangladesh Smart Grid IoT</div>
+                </div>
+                <div class="bg-slate-50/90 border border-slate-200/90 rounded-2xl p-4 sm:p-5">
+                    <div class="font-mono text-2xl font-bold text-navy-900">7.0 Overall</div>
+                    <div class="text-xs font-semibold text-emerald-700 mt-1">IELTS Academic (2023)</div>
+                    <div class="text-xs text-slate-500 mt-0.5">L: 7.5 • R: 7.5 • S: 7.0 • W: 6.5</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-24 no-print">
+
+        <!-- Section 1: About / Research Statement & Core Competencies -->
+        <section id="about" class="scroll-mt-24 space-y-8">
+            <div class="border-b border-slate-200 pb-4">
+                <span class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-700">Interdisciplinary Profile</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mt-1">Research Statement & Core Competencies</h2>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+                <p>
+                    My academic and engineering trajectory sits at the intersection of <strong class="text-navy-900">physical materials modeling</strong>, <strong class="text-navy-900">statistical data science</strong>, and <strong class="text-navy-900">sustainable energy systems</strong>. With a B.Sc. in Materials Science & Engineering from Rajshahi University of Engineering & Technology (RUET) and ongoing M.S. thesis research in Applied Statistics & Data Science at Jahangirnagar University (3.50/4.00 CGPA), I investigate how computational simulation and data-driven analytics can accelerate clean energy technologies and advanced materials design.
+                </p>
+                <p>
+                    In the laboratory and in silico, my work spans hydrothermal synthesis and XRD/SEM characterization of piezoelectric nanopowders, thermodynamic Scheil solidification simulations of structural steels in MatCalc, and defect/interface engineering of lead-free perovskite solar cells in SCAPS-1D. In applied power systems, my fellowship with GIZ Bangladesh resulted in <em>GridSight Bangladesh</em>—an IoT and cloud-based feeder load monitoring solution that modernizes distribution control rooms and reduces operational costs by ~30%. Complementing my research, over three years of senior-level Cambridge (CAIE) Physics and Mathematics instruction equips me with strong quantitative pedagogy and Graduate Teaching Assistantship (GTA) readiness.
+                </p>
+            </div>
+
+            <!-- 3-Column Core Technical Competencies Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Column 1 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center border border-emerald-100 shrink-0">
+                            <i data-lucide="atom" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-navy-900 text-base">Materials & Energy Modeling</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 bg-slate-100 text-slate-800 rounded-md text-xs font-mono">SCAPS-1D</span>
+                        <span class="px-2.5 py-1 bg-slate-100 text-slate-800 rounded-md text-xs font-mono">MatCalc</span>
+                        <span class="px-2.5 py-1 bg-slate-100 text-slate-800 rounded-md text-xs font-mono">Smart Grid Systems</span>
+                        <span class="px-2.5 py-1 bg-slate-100 text-slate-800 rounded-md text-xs font-mono">XRD / SEM Characterization</span>
+                        <span class="px-2.5 py-1 bg-slate-100 text-slate-800 rounded-md text-xs font-mono">UTM, Creep & Fatigue Testing</span>
+                        <span class="px-2.5 py-1 bg-slate-100 text-slate-800 rounded-md text-xs font-mono">Solar PV & SRECs</span>
+                    </div>
+                </div>
+
+                <!-- Column 2 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center border border-blue-100 shrink-0">
+                            <i data-lucide="database" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-navy-900 text-base">Data Science & Programming</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 bg-slate-100 text-slate-800 rounded-md text-xs font-mono">Python</span>
+                        <span class="px-2.5 py-1 bg-slate-100 text-slate-800 rounded-md text-xs font-mono">SQL</span>
+                        <span class="px-2.5 py-1 bg-slate-100 text-slate-800 rounded-md text-xs font-mono">MATLAB</span>
+                        <span class="px-2.5 py-1 bg-slate-100 text-slate-800 rounded-md text-xs font-mono">Statistical Modeling</span>
+                        <span class="px-2.5 py-1 bg-slate-100 text-slate-800 rounded-md text-xs font-mono">Predictive Analytics</span>
+                        <span class="px-2.5 py-1 bg-slate-100 text-slate-800 rounded-md text-xs font-mono">Cloud Computing</span>
+                        <span class="px-2.5 py-1 bg-slate-100 text-slate-800 rounded-md text-xs font-mono">Power BI</span>
+                        <span class="px-2.5 py-1 bg-slate-100 text-slate-800 rounded-md text-xs font-mono">Origin Pro</span>
+                        <span class="px-2.5 py-1 bg-slate-100 text-slate-800 rounded-md text-xs font-mono">MS Excel</span>
+                    </div>
+                </div>
+
+                <!-- Column 3 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center border border-amber-100 shrink-0">
+                            <i data-lucide="compass" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-navy-900 text-base">Academic & STEM Leadership</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 bg-slate-100 text-slate-800 rounded-md text-xs font-mono">Peer-Reviewed Research</span>
+                        <span class="px-2.5 py-1 bg-slate-100 text-slate-800 rounded-md text-xs font-mono">Cambridge (CAIE) Curriculum</span>
+                        <span class="px-2.5 py-1 bg-slate-100 text-slate-800 rounded-md text-xs font-mono">GeoGebra</span>
+                        <span class="px-2.5 py-1 bg-slate-100 text-slate-800 rounded-md text-xs font-mono">PhET Simulations</span>
+                        <span class="px-2.5 py-1 bg-slate-100 text-slate-800 rounded-md text-xs font-mono">SOLIDWORKS</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Publications & Computational Research -->
+        <section id="publications" class="scroll-mt-24 space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-4">
+                <div>
+                    <span class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-700">Peer-Reviewed Papers & Undergraduate Thesis</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mt-1">Publications & Computational Research</h2>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-500">Expand abstracts or copy BibTeX citations directly</p>
+            </div>
+
+            <!-- Conference Publications (2 Cards) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Paper 1 -->
+                <article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all p-6 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-mono font-medium">
+                                <i data-lucide="sun" class="w-3.5 h-3.5"></i>
+                                SCAPS-1D Simulation
+                            </span>
+                            <span class="text-xs font-mono text-slate-500">8th IEOM Conference • Dec 2025</span>
+                        </div>
+
+                        <h3 class="text-lg font-bold text-navy-900 leading-snug">
+                            Optimizing Performance of Novel ITO/LBSO/FASnI<sub>3</sub>/CuO Perovskite Solar Cell: Role of Defect and Interface Engineering Via SCAPS 1D
+                        </h3>
+
+                        <!-- Device Architecture Diagram -->
+                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80">
+                            <div class="text-[11px] font-mono text-slate-500 mb-2">Simulated Planar Heterojunction Stack:</div>
+                            <div class="grid grid-cols-4 gap-1 text-center font-mono text-[11px] font-semibold">
+                                <div class="bg-sky-100 text-sky-900 border border-sky-200 py-1.5 rounded">ITO<br><span class="text-[9px] font-normal">Front Contact</span></div>
+                                <div class="bg-teal-100 text-teal-900 border border-teal-200 py-1.5 rounded">LBSO<br><span class="text-[9px] font-normal">ETL</span></div>
+                                <div class="bg-amber-100 text-amber-900 border border-amber-200 py-1.5 rounded">FASnI<sub>3</sub><br><span class="text-[9px] font-normal">Lead-Free Abs.</span></div>
+                                <div class="bg-rose-100 text-rose-900 border border-rose-200 py-1.5 rounded">CuO<br><span class="text-[9px] font-normal">HTL</span></div>
+                            </div>
+                        </div>
+
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Numerical device modeling of an eco-friendly, lead-free formamidinium tin iodide (<span class="font-mono text-xs">FASnI3</span>) perovskite solar cell, investigating bulk defect density, absorber thickness, and ETL/HTL interface recombination.
+                        </p>
+
+                        <!-- Expandable Abstract -->
+                        <div id="abstract-paper1" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-700 space-y-2 leading-relaxed">
+                            <div class="font-mono font-semibold text-navy-900 uppercase">Detailed Abstract & Methodology</div>
+                            <p>Lead-free tin-based perovskites such as FASnI<sub>3</sub> eliminate heavy-metal toxicity while offering an optimal optical bandgap (~1.41 eV), yet suffer from Sn<sup>2+</sup> oxidation defects and interfacial carrier losses. Using SCAPS-1D under AM 1.5G illumination, this study systematically optimizes absorber thickness, doping profiles, bulk defect density (N<sub>t</sub>), and interface defect states across the ITO/LBSO/FASnI<sub>3</sub>/CuO heterojunction, establishing design thresholds for high power conversion efficiency and thermal stability.</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-5 mt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                        <button onclick="toggleAbstract('abstract-paper1', this)" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-emerald-700 hover:text-emerald-800 cursor-pointer">
+                            <span>Expand Abstract</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="copyBibTeX('paper1')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-mono text-navy-900 cursor-pointer">
+                            <i data-lucide="code" class="w-3.5 h-3.5 text-emerald-700"></i>
+                            <span>Copy BibTeX</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Paper 2 -->
+                <article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all p-6 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-blue-50 text-blue-800 border border-blue-200 text-xs font-mono font-medium">
+                                <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                                MatCalc Modeling
+                            </span>
+                            <span class="text-xs font-mono text-slate-500">8th IEOM Conference • Dec 2025</span>
+                        </div>
+
+                        <h3 class="text-lg font-bold text-navy-900 leading-snug">
+                            Hot-Cracking Susceptibility of Fe-C-Mn Steels: Insights From MatCalc Scheil Simulation
+                        </h3>
+
+                        <!-- Thermodynamic Scope Diagram -->
+                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80">
+                            <div class="text-[11px] font-mono text-slate-500 mb-2">Computational Metallurgy Framework:</div>
+                            <div class="grid grid-cols-3 gap-1.5 text-center font-mono text-[11px]">
+                                <div class="bg-white text-navy-900 border border-slate-200 py-1.5 rounded font-medium">Fe-C-Mn<br><span class="text-[9px] text-slate-500">Alloy Matrix</span></div>
+                                <div class="bg-white text-navy-900 border border-slate-200 py-1.5 rounded font-medium">Scheil-Gulliver<br><span class="text-[9px] text-slate-500">Non-Equilibrium</span></div>
+                                <div class="bg-white text-navy-900 border border-slate-200 py-1.5 rounded font-medium">Crack Index<br><span class="text-[9px] text-slate-500">Casting Mitigation</span></div>
+                            </div>
+                        </div>
+
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Thermodynamic and kinetic modeling of non-equilibrium solidification pathways in Fe-C-Mn steels using MatCalc Scheil simulations to evaluate freezing ranges and mitigate casting defects.
+                        </p>
+
+                        <!-- Expandable Abstract -->
+                        <div id="abstract-paper2" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-700 space-y-2 leading-relaxed">
+                            <div class="font-mono font-semibold text-navy-900 uppercase">Detailed Abstract & Methodology</div>
+                            <p>Solidification hot-cracking compromises structural integrity during continuous casting and welding of carbon-manganese steels. Using Scheil-Gulliver solidification modeling in MatCalc across systematic C and Mn compositional variations, this work quantifies terminal freezing intervals, solute micro-segregation, and peritectic phase transitions to predict crack susceptibility indices and inform defect-free alloy design.</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-5 mt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                        <button onclick="toggleAbstract('abstract-paper2', this)" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-emerald-700 hover:text-emerald-800 cursor-pointer">
+                            <span>Expand Abstract</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="copyBibTeX('paper2')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-mono text-navy-900 cursor-pointer">
+                            <i data-lucide="code" class="w-3.5 h-3.5 text-emerald-700"></i>
+                            <span>Copy BibTeX</span>
+                        </button>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Undergraduate Thesis & Biomaterials Simulation (2 Cards) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Undergraduate Thesis -->
+                <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 text-navy-900 text-xs font-mono font-semibold">B.Sc. Undergraduate Thesis • RUET</span>
+                            <span class="text-xs font-mono text-slate-500">Jan 2022 – Jun 2022</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-900 leading-snug">
+                            Hydrothermal Synthesis & Characterization of Pure and Fe-Doped CBN/SBN Nanopowders
+                        </h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Synthesized pure and iron-doped calcium/strontium barium niobate (<span class="font-mono text-xs">CBN/SBN</span>) nanopowders via hydrothermal routes, <strong class="text-navy-900">improving nanoparticle synthesis efficiency by 15%</strong>. Conducted crystal structure, microstructural, and functional evaluation using <strong class="text-navy-900">X-Ray Diffraction (XRD), SEM, piezoelectric response, and electrical conductivity testing</strong>.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-2">
+                        <span class="text-[11px] font-mono bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded">+15% Synthesis Efficiency</span>
+                        <span class="text-[11px] font-mono bg-slate-50 border border-slate-200 px-2 py-0.5 rounded text-slate-600">XRD & SEM</span>
+                        <span class="text-[11px] font-mono bg-slate-50 border border-slate-200 px-2 py-0.5 rounded text-slate-600">Piezoelectricity</span>
+                    </div>
+                </article>
+
+                <!-- Titanium Biomaterials Simulation -->
+                <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 text-navy-900 text-xs font-mono font-semibold">Simulation Project • RUET</span>
+                            <span class="text-xs font-mono text-slate-500">Jan 2021 – Jun 2021</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-900 leading-snug">
+                            Biomaterial Design & Simulation of Titanium Alloys for Orthopedic Implants
+                        </h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Modeled and analyzed the influence of <strong class="text-navy-900">Al, V, and Nb alloying elements</strong> on mechanical strength, elastic modulus matching, corrosion resistance, and biocompatibility for orthopedic implant applications, <strong class="text-navy-900">improving simulated performance metrics by 15%</strong>.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-2">
+                        <span class="text-[11px] font-mono bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded">+15% Simulated Performance</span>
+                        <span class="text-[11px] font-mono bg-slate-50 border border-slate-200 px-2 py-0.5 rounded text-slate-600">Ti-Al-V-Nb Alloys</span>
+                        <span class="text-[11px] font-mono bg-slate-50 border border-slate-200 px-2 py-0.5 rounded text-slate-600">Biomaterials</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Section 3: Applied Engineering & Innovation Projects -->
+        <section id="projects" class="scroll-mt-24 space-y-8">
+            <div class="border-b border-slate-200 pb-4">
+                <span class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-700">Clean Energy, IoT & Vehicle Prototyping</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mt-1">Applied Engineering & Innovation Projects</h2>
+            </div>
+
+            <!-- Flagship Project: GridSight Bangladesh -->
+            <div class="bg-gradient-to-br from-navy-900 to-navy-800 text-white rounded-2xl shadow-md overflow-hidden border border-slate-700">
+                <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8 space-y-4">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-mono font-semibold">
+                                <i data-lucide="trophy" class="w-3.5 h-3.5"></i>
+                                Champion — Shoktikonna Solve-A-Thon 2025
+                            </span>
+                            <span class="px-2.5 py-1 rounded-full bg-white/10 text-slate-200 text-xs font-mono">
+                                GIZ Bangladesh • EU • World Bank (WePOWER)
+                            </span>
+                        </div>
+
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight">
+                            GridSight Bangladesh — Cloud-Based Feeder Load Management & IoT Monitoring System
+                        </h3>
+
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Developed during the <strong class="text-white">GIZ Shoktikonna Leadership Cohort Fellowship (Jun–Dec 2025)</strong> in collaboration with power utility stakeholders (<strong class="text-white">DPDC / DESCO</strong>). Modernized feeder control rooms by replacing manual WhatsApp and Excel logging with automated real-time IoT telemetry, predictive load analytics, and automated National Load Dispatch Center (<strong class="text-white">NLDC</strong>) reporting.
+                        </p>
+
+                        <!-- Architecture Pipeline -->
+                        <div class="pt-2">
+                            <div class="text-xs font-mono text-emerald-300 mb-2">End-to-End Smart Grid Telemetry Pipeline:</div>
+                            <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+                                <span class="bg-white/10 px-3 py-1.5 rounded-lg border border-white/10">1. IoT Feeder Sensors</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-emerald-400"></i>
+                                <span class="bg-white/10 px-3 py-1.5 rounded-lg border border-white/10">2. Cloud Ingestion</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-emerald-400"></i>
+                                <span class="bg-white/10 px-3 py-1.5 rounded-lg border border-white/10">3. Predictive Load Analytics</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-emerald-400"></i>
+                                <span class="bg-emerald-500/20 text-emerald-200 px-3 py-1.5 rounded-lg border border-emerald-500/30">4. Automated NLDC Reporting</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quantified Impact Metrics -->
+                    <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-3">
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                            <div class="text-2xl sm:text-3xl font-bold text-emerald-400 font-mono">~30%</div>
+                            <div class="text-xs text-slate-300 mt-1">Reduction in distribution monitoring operational costs</div>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                            <div class="text-2xl sm:text-3xl font-bold text-emerald-400 font-mono">700+ hrs</div>
+                            <div class="text-xs text-slate-300 mt-1">Manual engineering & logging hours saved</div>
+                        </div>
+                        <div class="col-span-2 lg:col-span-1 bg-white/5 border border-white/10 rounded-xl p-4 flex items-center gap-3">
+                            <i data-lucide="newspaper" class="w-6 h-6 text-emerald-400 shrink-0"></i>
+                            <div class="text-xs text-slate-200">
+                                Featured in <strong class="text-white">Kaler Kantho</strong> national media for advancing Bangladesh's digital energy transition.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Electric Vehicle Engineering Card -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="space-y-3 max-w-3xl">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-50 text-amber-800 border border-amber-200 text-xs font-mono font-semibold">
+                            <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                            Best Team Spirit Award — FKDC-3 (2018, Tamil Nadu, India)
+                        </span>
+                        <span class="text-xs font-mono text-slate-500">Team Joy Bangla • RUET</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-900">
+                        FKDC-3 Electric Go-Kart & Sustainable EV Prototyping
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Served as <strong class="text-navy-900">Executive Member (Materials & Sustainability Division)</strong> for Team Joy Bangla (Automobile Engineering Team, RUET). Managed sustainable material selection, technical procurement, and hand-fabrication of an electric go-kart chassis and vehicle components under tight international competition deadlines in Tamil Nadu, India.
+                    </p>
+                </div>
+                <div class="flex flex-wrap md:flex-col gap-2 shrink-0">
+                    <span class="px-3 py-1.5 bg-slate-100 text-navy-900 rounded-lg text-xs font-mono text-center">EV Chassis Fabrication</span>
+                    <span class="px-3 py-1.5 bg-slate-100 text-navy-900 rounded-lg text-xs font-mono text-center">Sustainable Materials</span>
+                    <span class="px-3 py-1.5 bg-slate-100 text-navy-900 rounded-lg text-xs font-mono text-center">SOLIDWORKS</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Education, Honors & Credentials -->
+        <section id="education" class="scroll-mt-24 space-y-8">
+            <div class="border-b border-slate-200 pb-4">
+                <span class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-700">Academic Degrees, Test Scores & Certifications</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mt-1">Education, Honors & Credentials</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Left Column (7 cols): Degrees -->
+                <div class="lg:col-span-7 space-y-4">
+                    <!-- M.Sc. -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-2.5">
+                        <div class="flex flex-wrap justify-between items-start gap-2">
+                            <div>
+                                <span class="text-xs font-mono font-semibold text-emerald-700">June 2023 – Present (Expected May 2027)</span>
+                                <h3 class="text-lg font-bold text-navy-900 mt-0.5">M.Sc. in Applied Statistics and Data Science</h3>
+                                <p class="text-sm font-medium text-slate-700">Jahangirnagar University • Savar, Dhaka, Bangladesh</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-mono text-xs font-bold">
+                                CGPA: 3.50 / 4.00
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            <strong class="text-navy-900">Status:</strong> Thesis Ongoing &nbsp;|&nbsp; <strong class="text-navy-900">Specialization:</strong> Data Mining, Big Data Analytics, Bioinformatics, and Python Statistical Analytics.
+                        </p>
+                    </div>
+
+                    <!-- B.Sc. -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-2.5">
+                        <div class="flex flex-wrap justify-between items-start gap-2">
+                            <div>
+                                <span class="text-xs font-mono font-semibold text-slate-500">March 2017 – December 2022</span>
+                                <h3 class="text-lg font-bold text-navy-900 mt-0.5">B.Sc. in Materials Science and Engineering</h3>
+                                <p class="text-sm font-medium text-slate-700">Rajshahi University of Engineering & Technology (RUET) • Rajshahi, Bangladesh</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-lg bg-slate-100 text-navy-900 border border-slate-200 font-mono text-xs font-semibold">
+                                CGPA: 2.86 / 4.00
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            <strong class="text-navy-900">Status:</strong> Thesis Ongoing &nbsp;|&nbsp; <strong class="text-navy-900">Specialization:</strong> Data Mining, Big Data Analytics, Bioinformatics, and Python Statistical Analytics.
+                        </p>
+                    </div>
+
+                    <!-- B.Sc. -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-2.5">
+                        <div class="flex flex-wrap justify-between items-start gap-2">
+                            <div>
+                                <span class="text-xs font-mono font-semibold text-slate-500">March 2017 – December 2022</span>
+                                <h3 class="text-lg font-bold text-navy-900 mt-0.5">B.Sc. in Materials Science and Engineering</h3>
+                                <p class="text-sm font-medium text-slate-700">Rajshahi University of Engineering & Technology (RUET) • Rajshahi, Bangladesh</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-lg bg-slate-100 text-navy-900 border border-slate-200 font-mono text-xs font-semibold">
+                                CGPA: 2.96 / 4.00
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            <strong class="text-navy-900">Key Modules:</strong> Mechanics of Materials, Thermodynamics, Engineering Physics, Process Engineering, Computational Materials Modeling.
+                        </p>
+                    </div>
+
+                    <!-- H.S.C & S.S.C -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-1.5">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-mono text-slate-500">2016 • Science</span>
+                                <span class="text-xs font-mono font-bold text-navy-900">GPA: 5.00 / 5.00</span>
+                            </div>
+                            <h4 class="font-bold text-navy-900 text-sm">Higher Secondary Certificate (H.S.C)</h4>
+                            <p class="text-xs text-slate-600">Dinajpur Government College</p>
+                            <span class="inline-block mt-1 text-[11px] font-mono bg-emerald-50 text-emerald-800 px-2 py-0.5 rounded border border-emerald-200">Talentpool Board Scholarship</span>
+                        </div>
+
+                        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-1.5">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-mono text-slate-500">2014 • Science</span>
+                                <span class="text-xs font-mono font-bold text-navy-900">GPA: 5.00 / 5.00</span>
+                            </div>
+                            <h4 class="font-bold text-navy-900 text-sm">Secondary School Certificate (S.S.C)</h4>
+                            <p class="text-xs text-slate-600">Dinajpur Government Girls' High School</p>
+                            <span class="inline-block mt-1 text-[11px] font-mono bg-slate-100 text-slate-700 px-2 py-0.5 rounded border border-slate-200">General Board Scholarship</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column (5 cols): IELTS & Certifications -->
+                <div class="lg:col-span-5 space-y-4">
+                    <!-- IELTS Card -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-navy-900 text-base flex items-center gap-2">
+                                <i data-lucide="globe" class="w-5 h-5 text-emerald-600"></i>
+                                <span>IELTS Academic (2023)</span>
+                            </h3>
+                            <span class="px-3 py-1 rounded-lg bg-navy-900 text-white font-mono text-xs font-bold">Overall: 7.0</span>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2 text-center font-mono">
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+                                <div class="text-base font-bold text-navy-900">7.5</div>
+                                <div class="text-[10px] text-slate-500 uppercase mt-0.5">Listening</div>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+                                <div class="text-base font-bold text-navy-900">7.5</div>
+                                <div class="text-[10px] text-slate-500 uppercase mt-0.5">Reading</div>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+                                <div class="text-base font-bold text-navy-900">7.0</div>
+                                <div class="text-[10px] text-slate-500 uppercase mt-0.5">Speaking</div>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+                                <div class="text-base font-bold text-navy-900">6.5</div>
+                                <div class="text-[10px] text-slate-500 uppercase mt-0.5">Writing</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Certifications Card -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
+                        <h3 class="font-bold text-navy-900 text-base flex items-center gap-2">
+                            <i data-lucide="badge-check" class="w-5 h-5 text-emerald-600"></i>
+                            <span>Professional Certifications</span>
+                        </h3>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                                <span>Introduction to Business Analytics: Communicating with Data</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                                <span>Sustainability Reporting: From Regulation to Implementation</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                                <span>Leading Teams: Building Effective Team Cultures</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                                <span>Leading Teams: Developing as a Leader</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Interactive Experience Timeline -->
+        <section id="experience" class="scroll-mt-24 space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+                <div>
+                    <span class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-700">Research, Instruction & Leadership</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mt-1">Experience Timeline</h2>
+                </div>
+
+                <!-- Interactive Filter Tabs -->
+                <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter experience by category">
+                    <button onclick="filterExperience('all', this)" class="exp-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-navy-900 text-white transition-all cursor-pointer">
+                        All Experience
+                    </button>
+                    <button onclick="filterExperience('research', this)" class="exp-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition-all cursor-pointer">
+                        Research & Engineering
+                    </button>
+                    <button onclick="filterExperience('teaching', this)" class="exp-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition-all cursor-pointer">
+                        Academic & Teaching
+                    </button>
+                    <button onclick="filterExperience('leadership', this)" class="exp-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition-all cursor-pointer">
+                        Leadership & Volunteering
+                    </button>
+                </div>
+            </div>
+
+            <!-- Timeline Items -->
+            <div class="relative border-l-2 border-slate-200 ml-3 sm:ml-4 space-y-6">
+
+                <!-- Item 1: Daffodil -->
+                <div class="exp-item relative pl-6 sm:pl-8" data-category="teaching">
+                    <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-navy-900 ring-4 ring-slate-50"></span>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-2.5">
+                        <div class="flex flex-wrap justify-between items-start gap-2">
+                            <div>
+                                <span class="text-[11px] font-mono uppercase tracking-wider text-blue-700 font-semibold">Academic & Teaching</span>
+                                <h3 class="text-lg font-bold text-navy-900">Mathematics & Physics Teacher (Senior Section)</h3>
+                                <p class="text-sm font-medium text-slate-700">Daffodil International School, Uttara • Dhaka, Bangladesh</p>
+                            </div>
+                            <span class="text-xs font-mono bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1 rounded-lg font-medium">Sept 2026 – Present</span>
+                        </div>
+                        <ul class="text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+                            <li>Deliver senior-level Physics and Mathematics instruction, translating complex theoretical principles into structured, analytical problem-solving frameworks.</li>
+                            <li>Design laboratory demonstrations, quantitative assessments, and interactive visual modules to strengthen STEM proficiency.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Item 2: NextGen -->
+                <div class="exp-item relative pl-6 sm:pl-8" data-category="teaching">
+                    <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-navy-900 ring-4 ring-slate-50"></span>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-2.5">
+                        <div class="flex flex-wrap justify-between items-start gap-2">
+                            <div>
+                                <span class="text-[11px] font-mono uppercase tracking-wider text-blue-700 font-semibold">Academic & Teaching</span>
+                                <h3 class="text-lg font-bold text-navy-900">Mathematics & Physics Teacher (Senior Section) & Science Club Advisor</h3>
+                                <p class="text-sm font-medium text-slate-700">NextGen International Coding and Engineering (NICE) School & College • Dhaka</p>
+                            </div>
+                            <span class="text-xs font-mono bg-slate-100 text-slate-700 px-3 py-1 rounded-lg">June 2025 – August 2026</span>
+                        </div>
+                        <ul class="text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+                            <li>Delivered comprehensive senior Mathematics and Physics lessons aligned with Cambridge (CAIE) examination standards and computational engineering fundamentals.</li>
+                            <li>Served as Advisor of the Nextgen Science Club, mentoring students through hands-on scientific inquiry and innovation projects.</li>
+                            <li>Spearheaded major institutional initiatives as a key organizer for the Nextgen STEAM Carnival and Nextgen Spelling Bee.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Item 3: GIZ Bangladesh -->
+                <div class="exp-item relative pl-6 sm:pl-8" data-category="research">
+                    <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-emerald-600 ring-4 ring-slate-50"></span>
+                    <div class="bg-white rounded-2xl border border-emerald-200 p-6 shadow-sm space-y-2.5">
+                        <div class="flex flex-wrap justify-between items-start gap-2">
+                            <div>
+                                <span class="text-[11px] font-mono uppercase tracking-wider text-emerald-700 font-semibold">Research & Engineering Fellowship</span>
+                                <h3 class="text-lg font-bold text-navy-900">Shoktikonna Leadership Cohort Fellow (Clean Energy & Smart Grid)</h3>
+                                <p class="text-sm font-medium text-slate-700">GIZ Bangladesh (Supported by EU & World Bank WePOWER) • Dhaka</p>
+                            </div>
+                            <span class="text-xs font-mono bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1 rounded-lg font-medium">June 2025 – December 2025</span>
+                        </div>
+                        <ul class="text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+                            <li>Collaborated with DESCO/DPDC officials and power-sector experts to design <em>GridSight Bangladesh</em>, a cloud-based feeder load management and IoT monitoring system.</li>
+                            <li>Automated real-time data capture, predictive analytics, and NLDC reporting—reducing operational costs by ~30% and saving 700+ labor hours.</li>
+                            <li>Won the Shoktikonna Solve-A-Thon 2025 and received national media recognition in <em>Kaler Kantho</em>.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Item 4: Hive International School -->
+                <div class="exp-item relative pl-6 sm:pl-8" data-category="teaching">
+                    <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-navy-900 ring-4 ring-slate-50"></span>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-2.5">
+                        <div class="flex flex-wrap justify-between items-start gap-2">
+                            <div>
+                                <span class="text-[11px] font-mono uppercase tracking-wider text-blue-700 font-semibold">Academic & Teaching</span>
+                                <h3 class="text-lg font-bold text-navy-900">Teacher of Mathematics & Science (Senior Section)</h3>
+                                <p class="text-sm font-medium text-slate-700">Hive International School (Cambridge Curriculum) • Dhaka</p>
+                            </div>
+                            <span class="text-xs font-mono bg-slate-100 text-slate-700 px-3 py-1 rounded-lg">April 2023 – June 2025</span>
+                        </div>
+                        <ul class="text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+                            <li>Taught Cambridge Curriculum (CAIE) Mathematics, incorporating past-paper error-trend analysis and tailored revision strategies for middle and senior section students.</li>
+                            <li>Utilized interactive visualization tools including GeoGebra, PhET Interactive Simulations, and MS Excel to simplify complex algebraic and physical principles.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Item 5: BCSIR -->
+                <div class="exp-item relative pl-6 sm:pl-8" data-category="research">
+                    <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-emerald-600 ring-4 ring-slate-50"></span>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-2.5">
+                        <div class="flex flex-wrap justify-between items-start gap-2">
+                            <div>
+                                <span class="text-[11px] font-mono uppercase tracking-wider text-emerald-700 font-semibold">Research & Industrial Lab</span>
+                                <h3 class="text-lg font-bold text-navy-900">Pilot Plant & Industrial Research Trainee</h3>
+                                <p class="text-sm font-medium text-slate-700">Bangladesh Council of Scientific and Industrial Research (BCSIR) • Dhaka</p>
+                            </div>
+                            <span class="text-xs font-mono bg-slate-100 text-slate-700 px-3 py-1 rounded-lg">March 2022 – May 2022</span>
+                        </div>
+                        <ul class="text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+                            <li>Operated and monitored pilot-scale processing equipment (mixers, extruders, reactors) adhering to quality compliance and laboratory safety protocols.</li>
+                            <li>Collected material samples from pilot batches for mechanical (UTM, creep, fatigue) and microstructural (SEM) characterization.</li>
+                            <li>Recorded process parameters, logged deviations, and calibrated testing instruments to ensure experimental data accuracy.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Item 6: Leadership, Volunteering & Quantitative Operations -->
+                <div class="exp-item relative pl-6 sm:pl-8" data-category="leadership">
+                    <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-amber-500 ring-4 ring-slate-50"></span>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                        <div class="flex flex-wrap justify-between items-start gap-2">
+                            <div>
+                                <span class="text-[11px] font-mono uppercase tracking-wider text-amber-700 font-semibold">Leadership, Community & Operations</span>
+                                <h3 class="text-lg font-bold text-navy-900">University Leadership, Crisis Relief & Quantitative Operations</h3>
+                            </div>
+                            <span class="text-xs font-mono bg-slate-100 text-slate-700 px-3 py-1 rounded-lg">2018 – 2022</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+                            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+                                <div class="font-mono text-[11px] text-slate-500">2020 – 2021 (VP) • 2018 – 2019</div>
+                                <div class="font-bold text-navy-900">Vice President — Astronomy & Science Society of RUET</div>
+                                <p class="text-slate-600 text-xs leading-relaxed">Managed technical instrumentation, procurement, and event logistics for national science Olympiads, stargazing workshops, and inter-university science fairs.</p>
+                            </div>
+                            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+                                <div class="font-mono text-[11px] text-slate-500">Mar 2020 – Apr 2022</div>
+                                <div class="font-bold text-navy-900">Co-founder & Logistics Coordinator — Team Safety of Dinajpur</div>
+                                <p class="text-slate-600 text-xs leading-relaxed">Orchestrated emergency relief supplies, food packages, and medical aid distribution to 800+ vulnerable families during public health crises.</p>
+                            </div>
+                            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+                                <div class="font-mono text-[11px] text-slate-500">Jun 2020 – Jun 2022</div>
+                                <div class="font-bold text-navy-900">E-Commerce Business Lead — Allure Elegance</div>
+                                <p class="text-slate-600 text-xs leading-relaxed">Built Excel-based analytical models for vendor evaluation and cost optimization, reducing sourcing costs by 12% while maintaining 95%+ on-time delivery.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 6: Academic References & Contact -->
+        <section id="contact" class="scroll-mt-24 space-y-8">
+            <div class="border-b border-slate-200 pb-4">
+                <span class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-700">Referees & Direct Inquiries</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mt-1">Academic References & Contact</h2>
+            </div>
+
+            <!-- Referees Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-2">
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-emerald-700 font-semibold">Academic & Department Reference</span>
+                    <h3 class="text-lg font-bold text-navy-900">Dr. Md. Aminul Islam</h3>
+                    <p class="text-sm text-slate-600">Head of Department, Department of Materials Science and Engineering<br>Rajshahi University of Engineering & Technology (RUET)</p>
+                    <div class="pt-2 flex flex-wrap gap-3 text-xs font-mono text-slate-700">
+                        <a href="mailto:aminul@mse.ruet.ac.bd" class="inline-flex items-center gap-1.5 text-emerald-700 hover:underline">
+                            <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                            <span>aminul@mse.ruet.ac.bd</span>
+                        </a>
+                        <span class="inline-flex items-center gap-1.5">
+                            <i data-lucide="phone" class="w-3.5 h-3.5 text-slate-400"></i>
+                            <span>+880 1820-519658</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-2">
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-emerald-700 font-semibold">Institutional Leadership Reference</span>
+                    <h3 class="text-lg font-bold text-navy-900">Brigadier General Md Asaduzzaman Subhani (Retired)</h3>
+                    <p class="text-sm text-slate-600">Former Director of Education, Bangladesh Army<br>Former Principal, Cadet Colleges, DRMC & N.I.C.E. School & College (2019–2026)</p>
+                    <div class="pt-2 text-xs font-mono">
+                        <a href="https://www.linkedin.com/in/brigadier-general-md-asaduzzaman-subhani-retired-14327a1a6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[#0A66C2] hover:underline">
+                            <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
+                            <span>View LinkedIn Profile</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Card -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-8 sm:p-10 shadow-sm text-center max-w-3xl mx-auto space-y-5">
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900">Connect for Graduate Research & Collaborations</h3>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    Open to inquiries from Principal Investigators, graduate admissions committees, and research groups regarding Ph.D. and M.S. opportunities in Materials Science, Clean Energy Systems, Smart Grids, and Applied Data Science.
+                </p>
+                <div class="flex flex-wrap justify-center items-center gap-3 pt-2">
+                    <a href="mailto:arnika.ruet16@gmail.com" class="inline-flex items-center gap-2 bg-navy-900 hover:bg-emerald-700 text-white text-sm font-medium px-5 py-3 rounded-xl shadow-sm transition-all">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                        <span>arnika.ruet16@gmail.com</span>
+                    </a>
+                    <button onclick="copyEmail('arnika.ruet16@gmail.com')" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-navy-900 text-sm font-medium px-4 py-3 rounded-xl transition-all cursor-pointer">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span>Copy Primary Email</span>
+                    </button>
+                    <button onclick="copyEmail('tabassum.arnika210@gmail.com')" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-navy-900 text-sm font-medium px-4 py-3 rounded-xl transition-all cursor-pointer">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span>Copy Alternate Email</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy-900 text-slate-400 border-t border-slate-800 mt-16 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div class="flex items-center gap-2">
+                <span class="font-mono font-bold text-white">Arnika Tabassum Arni</span>
+                <span>•</span>
+                <span>Dhaka, Bangladesh</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <button onclick="copyEmail('arnika.ruet16@gmail.com')" class="hover:text-white transition-colors cursor-pointer flex items-center gap-1">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span>arnika.ruet16@gmail.com</span>
+                </button>
+                <a href="https://www.linkedin.com/in/arnika-tabassum-arni" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">LinkedIn</a>
+                <button onclick="openCVModal()" class="hover:text-white transition-colors cursor-pointer">Print Academic CV</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Print-Ready Academic CV Modal -->
+    <div id="cv-modal" class="fixed inset-0 z-50 hidden bg-navy-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div id="cv-modal-inner" class="bg-white rounded-2xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-5 relative max-h-[90vh] overflow-y-auto">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 no-print">
+                <div>
+                    <h3 class="text-lg font-bold text-navy-900">Academic Curriculum Vitae — Summary</h3>
+                    <p class="text-xs text-slate-500">Click "Print / Save PDF" to export a clean 1-page academic CV</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="window.print()" class="inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-medium px-3.5 py-2 rounded-lg cursor-pointer">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span>Print / Save PDF</span>
+                    </button>
+                    <button onclick="closeCVModal()" aria-label="Close CV preview" class="p-2 rounded-lg text-slate-400 hover:text-navy-900 hover:bg-slate-100 cursor-pointer">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Printable CV Document -->
+            <div class="space-y-4 text-xs sm:text-sm text-slate-800 leading-relaxed">
+                <div class="flex flex-col sm:flex-row sm:justify-between border-b border-slate-300 pb-3">
+                    <div>
+                        <h4 class="font-serif text-xl font-bold text-navy-900">Arnika Tabassum Arni</h4>
+                        <p class="text-xs text-slate-600 font-medium">Aspiring Graduate Researcher • Materials Science, Applied Data Science & Clean Energy</p>
+                    </div>
+                    <div class="text-xs font-mono text-slate-600 sm:text-right mt-2 sm:mt-0">
+                        <div>arnika.ruet16@gmail.com | +880 1706-304445</div>
+                        <div>linkedin.com/in/arnika-tabassum-arni | Dhaka, Bangladesh</div>
+                    </div>
+                </div>
+
+                <div>
+                    <h5 class="font-bold text-navy-900 uppercase text-xs font-mono tracking-wider border-b border-slate-200 pb-1 mb-2">Education & Standardized Tests</h5>
+                    <ul class="space-y-1 text-xs">
+                        <li><strong>M.S. in Applied Statistics and Data Science</strong> — Jahangirnagar University (Jun 2023 – Present) | <strong>CGPA: 3.50 / 4.00</strong> (Thesis Ongoing)</li>
+                        <li><strong>B.Sc. in Materials Science and Engineering</strong> — Rajshahi University of Engineering & Technology (RUET) (Mar 2017 – Dec 2022) | CGPA: 2.86 / 4.00</li>
+                        <li><strong>H.S.C. (2016) & S.S.C. (2014)</strong> — Dinajpur Govt. College & Dinajpur Govt. Girls' High School | GPA: 5.00 / 5.00 (Talentpool & General Board Scholarships)</li>
+                        <li><strong>IELTS Academic (2023):</strong> Overall 7.0 (Listening: 7.5, Reading: 7.5, Speaking: 7.0, Writing: 6.5)</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="font-bold text-navy-900 uppercase text-xs font-mono tracking-wider border-b border-slate-200 pb-1 mb-2">Peer-Reviewed Conference Publications</h5>
+                    <ul class="space-y-1 text-xs list-disc list-inside">
+                        <li>Tabassum, A. et al. "Optimizing Performance of Novel ITO/LBSO/FASnI3/CuO Perovskite Solar Cell: Role of Defect and Interface Engineering Via SCAPS 1D," <em>8th IEOM Bangladesh International Conference</em>, Dec 2025.</li>
+                        <li>Tabassum, A. et al. "Hot-Cracking Susceptibility of Fe-C-Mn Steels: Insights From MatCalc Scheil Simulation," <em>8th IEOM Bangladesh International Conference</em>, Dec 2025.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="font-bold text-navy-900 uppercase text-xs font-mono tracking-wider border-b border-slate-200 pb-1 mb-2">Research, Engineering & Academic Experience</h5>
+                    <ul class="space-y-1.5 text-xs list-disc list-inside">
+                        <li><strong>Shoktikonna Leadership Cohort Fellow (Clean Energy & Smart Grid)</strong>, GIZ Bangladesh (Jun–Dec 2025): Built <em>GridSight Bangladesh</em> IoT feeder monitoring system for DESCO/DPDC; Champion of Shoktikonna Solve-A-Thon 2025 (~30% cost reduction, 700+ hours saved).</li>
+                        <li><strong>B.Sc. Undergraduate Thesis</strong>, RUET (Jan–Jun 2022): Hydrothermal synthesis and XRD/SEM/piezoelectric characterization of pure & Fe-doped CBN/SBN nanopowders (+15% synthesis efficiency).</li>
+                        <li><strong>Pilot Plant & Industrial Research Trainee</strong>, BCSIR (Mar–May 2022): Operated pilot reactors/extruders and performed UTM, creep, fatigue, and SEM characterization.</li>
+                        <li><strong>Senior Physics & Mathematics Educator</strong>, Daffodil International School (Sept 2026–Present), NICE School & College (Jun 2025–Aug 2026), and Hive International School (Apr 2023–Jun 2025).</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="font-bold text-navy-900 uppercase text-xs font-mono tracking-wider border-b border-slate-200 pb-1 mb-2">Technical Skills & Honors</h5>
+                    <p class="text-xs"><strong>Skills:</strong> SCAPS-1D, MatCalc, Python, SQL, MATLAB, Power BI, Origin Pro, XRD/SEM, UTM, SOLIDWORKS, GeoGebra, PhET, Cloud IoT Analytics.</p>
+                    <p class="text-xs mt-1"><strong>Honors:</strong> Champion — Shoktikonna Solve-A-Thon 2025; Best Team Spirit Award — FKDC-3 Electric Go-Kart Competition (2018, India); Talentpool Govt. Scholarship.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Toast Helper
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Safe Clipboard Copy
+        function copyToClipboard(text, successMsg) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (err) {
+                showToast('Unable to copy automatically');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function copyEmail(email) {
+            copyToClipboard(email, 'Copied: ' + email);
+        }
+
+        // BibTeX Citations
+        const bibtexData = {
+            paper1: `@inproceedings{tabassum2025perovskite,
+  title={Optimizing Performance of Novel ITO/LBSO/FASnI3/CuO Perovskite Solar Cell: Role of Defect and Interface Engineering Via SCAPS 1D},
+  author={Tabassum, Arnika},
+  booktitle={Proceedings of the 8th IEOM Bangladesh International Conference},
+  year={2025},
+  month={December}
+}`,
+            paper2: `@inproceedings{tabassum2025hotcracking,
+  title={Hot-Cracking Susceptibility of Fe-C-Mn Steels: Insights From MatCalc Scheil Simulation},
+  author={Tabassum, Arnika},
+  booktitle={Proceedings of the 8th IEOM Bangladesh International Conference},
+  year={2025},
+  month={December}
+}`
+        };
+
+        function copyBibTeX(key) {
+            copyToClipboard(bibtexData[key], 'BibTeX citation copied to clipboard');
+        }
+
+        // Expand/Collapse Abstract
+        function toggleAbstract(id, btn) {
+            const panel = document.getElementById(id);
+            const isHidden = panel.classList.contains('hidden');
+            panel.classList.toggle('hidden');
+            btn.querySelector('span').textContent = isHidden ? 'Hide Abstract' : 'Expand Abstract';
+        }
+
+        // Experience Category Filter Tabs
+        function filterExperience(category, clickedBtn) {
+            // Update active tab styling
+            document.querySelectorAll('.exp-tab').forEach(tab => {
+                tab.classList.remove('bg-navy-900', 'text-white');
+                tab.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+            });
+            clickedBtn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+            clickedBtn.classList.add('bg-navy-900', 'text-white');
+
+            // Filter timeline items
+            document.querySelectorAll('.exp-item').forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+
+        // CV Modal Controls
+        function openCVModal() {
+            document.getElementById('cv-modal').classList.remove('hidden');
+        }
+
+        function closeCVModal() {
+            document.getElementById('cv-modal').classList.add('hidden');
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeCVModal();
+        });
+        document.getElementById('cv-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'cv-modal') closeCVModal();
+        });
+    </script>
+</body>
+</html>
